@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>شركتنا | تفاعلي</title>
+  <!-- Font Awesome (أيقونات) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* === إعادة تعيين عامة === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8faff;
+      color: #1e2a3a;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* === شريط التنقل === */
+    .navbar {
+      background: #0b1a2e;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      transition: 0.3s;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #ffb347;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e0e7f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2.5px;
+      background: #ffb347;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* === الأزرار العامة === */
+    .btn-primary {
+      display: inline-block;
+      background: #ffb347;
+      color: #0b1a2e;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(255, 179, 71, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #ffa01c;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(255, 179, 71, 0.4);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: #ffb347;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid #ffb347;
+      transition: 0.3s;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-outline:hover {
+      background: #ffb347;
+      color: #0b1a2e;
+      transform: translateY(-3px);
+    }
+
+    /* === الأقسام العامة === */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .section-title span {
+      color: #ffb347;
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: #4a5b6e;
+      max-width: 650px;
+      margin-bottom: 40px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+    .text-center .section-sub {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* === قسم الترحيب (Hero) === */
+    .hero {
+      background: linear-gradient(135deg, #0b1a2e 0%, #1d3557 100%);
+      color: #fff;
+      padding: 90px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -10%;
+      top: -20%;
+      width: 500px;
+      height: 500px;
+      background: rgba(255, 179, 71, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero .container {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      flex: 1 1 400px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero-content h1 span {
+      color: #ffb347;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      margin-bottom: 30px;
+      max-width: 500px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 30px;
+    }
+    .hero-stats div {
+      text-align: center;
+    }
+    .hero-stats h3 {
+      font-size: 2.2rem;
+      color: #ffb347;
+    }
+    .hero-stats p {
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin: 0;
+    }
+
+    .hero-image {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+    .hero-image i {
+      font-size: 12rem;
+      color: #ffb347;
+      opacity: 0.7;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.3));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* === بطاقات المزايا === */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 35px 25px;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+      transition: 0.4s;
+      border: 1px solid rgba(255, 179, 71, 0.1);
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(255, 179, 71, 0.15);
+      border-color: #ffb347;
+    }
+
+    .feature-card i {
+      font-size: 2.8rem;
+      color: #ffb347;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+    .feature-card p {
+      color: #4a5b6e;
+      font-size: 0.95rem;
+    }
+
+    /* === قسم من نحن === */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 1 1 300px;
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .about-icon {
+      flex: 1 1 200px;
+      text-align: center;
+      font-size: 8rem;
+      color: #ffb347;
+      opacity: 0.6;
+    }
+
+    /* === فريق العمل === */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .team-member {
+      background: #fff;
+      padding: 30px 20px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+      transition: 0.3s;
+    }
+    .team-member:hover {
+      transform: scale(1.02);
+      box-shadow: 0 16px 48px rgba(255, 179, 71, 0.15);
+    }
+
+    .team-member i {
+      font-size: 4rem;
+      color: #0b1a2e;
+      background: #f0f4fc;
+      padding: 20px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .team-member h4 {
+      font-size: 1.2rem;
+    }
+    .team-member p {
+      color: #4a5b6e;
+      font-size: 0.9rem;
+    }
+
+    /* === Join / CTA === */
+    .cta {
+      background: linear-gradient(135deg, #0b1a2e, #1d3557);
+      color: #fff;
+      text-align: center;
+    }
+    .cta h2 {
+      font-size: 2.8rem;
+    }
+    .cta .btn-primary {
+      margin-top: 20px;
+    }
+
+    /* === نموذج الاتصال === */
+    .contact-form {
+      background: #fff;
+      padding: 50px;
+      border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1e2a3a;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 20px;
+      border: 2px solid #e9edf4;
+      border-radius: 16px;
+      font-size: 1rem;
+      transition: 0.3s;
+      background: #fafcff;
+      font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #ffb347;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.15);
+    }
+
+    .form-group textarea {
+      height: 140px;
+      resize: vertical;
+    }
+
+    /* === Open House === */
+    .open-house-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .open-house-item {
+      background: #fff;
+      padding: 25px 15px;
+      border-radius: 20px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+      border: 1px solid #eef2f8;
+      transition: 0.3s;
+    }
+    .open-house-item:hover {
+      border-color: #ffb347;
+      background: #fffcf5;
+    }
+
+    /* === تعليمات إضافية === */
+    .assignment-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 30px;
+      border-left: 8px solid #ffb347;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+    }
+
+    /* === تذييل === */
+    footer {
+      background: #0b1a2e;
+      color: #a0b3c9;
+      padding: 40px 0;
+      text-align: center;
+      border-top: 3px solid #ffb347;
+    }
+    footer .social i {
+      font-size: 1.8rem;
+      margin: 0 12px;
+      color: #a0b3c9;
+      transition: 0.3s;
+    }
+    footer .social i:hover {
+      color: #ffb347;
+      transform: translateY(-4px);
+    }
+
+    /* === استجابة === */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0 10px;
+        gap: 16px;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-stats {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .contact-form {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .hero-image i {
+        font-size: 6rem;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== شريط التنقل ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">COMPANY<span>.</span></div>
+      <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#services">ماذا نفعل</a></li>
+        <li><a href="#team">فريقنا</a></li>
+        <li><a href="#join">انضم</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== قسم الترحيب ===== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <h1>مرحباً بكم في <span>COMPANY</span></h1>
+        <p>الابتكار يحدث يومياً. نحن نصنع المستقبل معاً.</p>
+        <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane" style="margin-left: 10px;"></i> تواصل معنا</a>
+        <div class="hero-stats">
+          <div><h3>+150</h3><p>مشروع</p></div>
+          <div><h3>+45</h3><p>خبير</p></div>
+          <div><h3>98%</h3><p>رضا</p></div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-rocket"></i>
+      </div>
+    </div>
+  </section>
+  <!-- ===== ماذا ستحصل ===== -->
+  <section id="services">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">ماذا ستحصل من <span>COMPANY</span>؟</h2>
+        <p class="section-sub">نقدم لك بيئة عمل استثنائية ومزايا تنافسية</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="fas fa-utensils"></i>
+          <h3>مشاريع طعام</h3>
+          <p>نقدم حلولاً متكاملة في قطاع الضيافة والمطاعم بأعلى معايير الجودة.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-coins"></i>
+          <h3>راتب تنافسي</h3>
+          <p>نضمن لك أفضل حزمة مالية ومكافآت سنوية تحفز الإبداع والتميز.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-download"></i>
+          <h3>مكتب مرن</h3>
+          <p>بيئة عمل عصرية مع أحدث التقنيات ومساحات مشتركة للإبداع.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-apple-alt"></i>
+          <h3>وجبات &amp; وجبات خفيفة</h3>
+          <p>مطبخ متكامل يقدم أشهى المأكولات والمشروبات طوال اليوم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== من نحن ===== -->
+  <section id="about" style="background: #f2f6fe;">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title">نحن <span>COMPANY</span></h2>
+          <p style="font-weight: 600; color: #ffb347;">قادة في المجال</p>
+          <p>نحن فريق من أفضل المحترفين في المجال، ملتزمون بتقديم أفضل خدمة ممكنة. فريقنا مكون من خبراء ذوي مهارات عالية، ونكرس جهودنا لتقديم خدمة استثنائية لكل عميل.</p>
+          <p>نؤمن بالتميز والابتكار، ونعمل على تطوير حلول تلبي احتياجاتكم وتتجاوز توقعاتكم.</p>
+          <a href="#join" class="btn-primary" style="margin-top: 15px;">انضم إلينا</a>
+        </div>
+        <div class="about-icon">
+          <img src="pic2.jpg" width="75%">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ماذا نفعل ===== -->
+  <section id="whatwedo">
+    <div class="container text-center">
+      <h2 class="section-title">ماذا <span>نفعل</span></h2>
+      <p class="section-sub">نحن نقوم بثورة في مجالنا، نقدم حلولاً مبتكرة وتقنيات متقدمة.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; margin-top: 20px;">
+        <div style="background: #fff; padding: 25px 30px; border-radius: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.04); flex: 1 1 200px;">
+          <i class="fas fa-microchip" style="font-size: 2.5rem; color: #ffb347;"></i>
+          <h4 style="margin-top: 12px;">تكنولوجيا حديثة</h4>
+        </div>
+        <div style="background: #fff; padding: 25px 30px; border-radius: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.04); flex: 1 1 200px;">
+          <i class="fas fa-lightbulb" style="font-size: 2.5rem; color: #ffb347;"></i>
+          <h4 style="margin-top: 12px;">حلول إبداعية</h4>
+        </div>
+        <div style="background: #fff; padding: 25px 30px; border-radius: 30px; box-shadow: 0 8px 24px rgba(0,0,0,0.04); flex: 1 1 200px;">
+          <i class="fas fa-handshake" style="font-size: 2.5rem; color: #ffb347;"></i>
+          <h4 style="margin-top: 12px;">شراكات استراتيجية</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== فريقنا ===== -->
+  <section id="team" style="background: #f2f6fe;">
+    <div class="container text-center">
+      <h2 class="section-title">فريق <span>العمل</span></h2>
+      <p class="section-sub">نخبة من الخبراء المبدعين في مختلف التخصصات</p>
+      <div class="team-grid">
+        <div class="team-member"><i class="fas fa-user-tie"></i><h4>أحمد المنصور</h4><p>المدير التنفيذي</p></div>
+        <div class="team-member"><i class="fas fa-user-graduate"></i><h4>سارة الخالدي</h4><p>مديرة التطوير</p></div>
+        <div class="team-member"><i class="fas fa-user-astronaut"></i><h4>محمد العتيبي</h4><p>خبير تقني</p></div>
+        <div class="team-member"><i class="fas fa-user-nurse"></i><h4>نورة الشمري</h4><p>قائدة الفريق</p></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== انضم للفريق ===== -->
+  <section id="join" class="cta">
+    <div class="container">
+      <h2>انضم إلى <span style="color: #ffb347;">الفريق</span></h2>
+      <p style="font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 10px auto;">مساحة أكبر في مسيرتك المهنية، نحن نبحث عن المواهب الشغوفة.</p>
+      <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane" style="margin-left: 10px;"></i> قدم الآن</a>
+    </div>
+  </section>
+
+  <!-- ===== بناء أشياء استثنائية ===== -->
+  <section style="background: #fff;">
+    <div class="container text-center">
+      <h2 class="section-title">تعالَ نبني <span>أشياء استثنائية</span></h2>
+      <p style="color: #4a5b6e; font-size: 1.2rem;">COMPANY NAME · COMPANY NAME · COMPANY NAME</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 30px 0;">
+        <span style="background: #f0f4fc; padding: 8px 22px; border-radius: 40px; font-weight: 600;">COMPANY</span>
+        <span style="background: #f0f4fc; padding: 8px 22px; border-radius: 40px; font-weight: 600;">COMPANY</span>
+        <span style="background: #f0f4fc; padding: 8px 22px; border-radius: 40px; font-weight: 600;">COMPANY</span>
+        <span style="background: #f0f4fc; padding: 8px 22px; border-radius: 40px; font-weight: 600;">COMPANY</span>
+        <span style="background: #f0f4fc; padding: 8px 22px; border-radius: 40px; font-weight: 600;">COMPANY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Assignment ===== -->
+  <section style="background: #fafcff;">
+    <div class="container">
+      <div class="assignment-box">
+        <h3 style="color: #ffb347;"><i class="fas fa-tasks"></i> المهمة</h3>
+        <p style="font-size: 1.05rem;">نحن نؤمن بأن كل مشروع هو مهمة جديدة. نعمل بدقة وشغف لتحقيق أهدافكم. مهمتنا هي تقديم قيمة حقيقية لعملائنا وشركائنا.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px;">
+          <span style="background: #eef2f8; padding: 6px 18px; border-radius: 30px;">مهمة</span>
+          <span style="background: #eef2f8; padding: 6px 18px; border-radius: 30px;">مهمة</span>
+          <span style="background: #eef2f8; padding: 6px 18px; border-radius: 30px;">مهمة</span>
+          <span style="background: #eef2f8; padding: 6px 18px; border-radius: 30px;">مهمة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== تواصل معنا ===== -->
+  <section id="contact">
+    <div class="container text-center">
+      <h2 class="section-title">أرسل لنا <span>رسالة</span></h2>
+      <p class="section-sub">نحن هنا للاستماع إليك، تواصل معنا وسنرد في أقرب وقت.</p>
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> الاسم</label>
+            <input type="text" placeholder="أدخل اسمك الكامل" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+            <input type="email" placeholder="example@company.com" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-comment"></i> الرسالة</label>
+            <textarea placeholder="اكتب رسالتك هنا..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;"><i class="fas fa-paper-plane" style="margin-left: 10px;"></i> إرسال الرسالة</button>
+          <p id="formFeedback" style="margin-top: 15px; font-weight: 500;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Open House Day ===== -->
+  <section style="background: #f2f6fe;">
+    <div class="container text-center">
+      <h2 class="section-title">يوم <span>البيت المفتوح</span></h2>
+      <p class="section-sub">تعالوا واكتشفوا بيئتنا وتعرفوا على فريقنا</p>
+      <div class="open-house-grid">
+        <div class="open-house-item"><i class="fas fa-calendar-day" style="color: #ffb347; font-size: 2rem;"></i><br>السبت 10:00</div>
+        <div class="open-house-item"><i class="fas fa-calendar-day" style="color: #ffb347; font-size: 2rem;"></i><br>الأحد 11:00</div>
+        <div class="open-house-item"><i class="fas fa-calendar-day" style="color: #ffb347; font-size: 2rem;"></i><br>الثلاثاء 15:00</div>
+        <div class="open-house-item"><i class="fas fa-calendar-day" style="color: #ffb347; font-size: 2rem;"></i><br>الخميس 13:00</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== تذييل ===== -->
+  <footer>
+    <div class="container">
+      <div style="font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 10px;">COMPANY<span style="color: #ffb347;">.</span></div>
+      <p style="margin-bottom: 20px;">&copy; 2026 جميع الحقوق محفوظة. نبني المستقبل معاً.</p>
+      <div class="social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-linkedin-in"></i>
+        <i class="fab fa-instagram"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== جافا سكريبت للتفاعل ===== -->
+  <script>
+    // هامبرغر (القائمة المتنقلة)
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // إغلاق القائمة عند الضغط على رابط
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // نموذج الاتصال: تفاعل عند الإرسال
+    const form = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      feedback.innerHTML = '<span style="color: #ffb347;"><i class="fas fa-check-circle"></i> تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</span>';
+      feedback.style.color = '#1e2a3a';
+      // إعادة تعيين النموذج بعد 3 ثوانٍ (اختياري)
+      setTimeout(() => {
+        form.reset();
+        feedback.innerHTML = '';
+      }, 4000);
+    });
+
+    // تأثير تمرير سلس للروابط الداخلية
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const offsetTop = target.offsetTop - 70; // ارتفاع النافبار
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // تغيير خلفية النافبار عند التمرير
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 80) {
+        navbar.style.background = '#07101e';
+        navbar.style.boxShadow = '0 8px 30px rgba(0,0,0,0.4)';
+      } else {
+        navbar.style.background = '#0b1a2e';
+        navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.25)';
+      }
+    });
+  </script>
+
+</body>
+</html>
